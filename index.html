@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unprecedented: Langtang-Lirung Flood</title>
+<meta name="claude:search" content="Web companion to a poster about the 26 August 2026 Langtang-Lirung rock-ice avalanche and flood in Nepal. Opens with a before-and-after satellite image slider, then key figures, a step-by-step account of what happened, three interactive charts comparing it with Nepal's recorded glacial floods, and a section on early-warning gaps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm and factual; thousands died, so no drama, no decoration.
+   IDEA: the web edition of the printed poster: same colours, same story order.
+   PICTURE: the before/after satellite slider, visible as soon as the page opens.
+   COLOUR and TYPE: teal family (#005F73, #0A9396, #94D2BD) for structure, red only for 2026; Albertus (Marcellus fallback) for display, Arial for text.
+   LAYOUT: one centred column, max 920px; stacks naturally on phones. */
+:root{color-scheme:light;--bg:#FBF8F1;--ink:#2B2B2B;--ink2:#6B6B6B;--t1:#005F73;--t2:#0A9396;--t3:#94D2BD;--red:#ED5644;--redd:#A8362A;--hist:#8C8C8C;--line:#DDD5C4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Arial,Helvetica,"Liberation Sans",sans-serif;overflow-x:clip}
+.wrap{max-width:920px;margin:0 auto;padding:0 max(4vw,16px)}
+.disp{font-family:"Albertus Extra Bold","Albertus MT","Albertus",Marcellus,Georgia,serif}
+h2{font-family:"Albertus Medium","Albertus MT","Albertus",Marcellus,Georgia,serif;font-weight:500;font-size:clamp(22px,3.4vw,28px);line-height:1.2;color:var(--t1);margin:56px 0 14px}
+p{margin:0 0 14px;max-width:68ch}
+section{scroll-margin-top:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:clamp(24px,4vw,44px) 0 18px}
+h1{font-size:clamp(32px,8.4vw,72px);font-weight:800;line-height:1;color:var(--t1);margin:0 0 10px;letter-spacing:.01em}
+.sub{font-family:"Albertus Medium","Albertus MT","Albertus",Marcellus,Georgia,serif;font-size:clamp(19px,3vw,24px);line-height:1.3;margin:0;color:var(--ink)}
+</style>
+<header class="wrap">
+  <h1 class="disp">UNPRECEDENTED</h1>
+  <p class="sub">Langtang-Lirung Flood, Nepal &middot; 26th August, 2026</p>
+</header>
+
+<style>
+.cmp{position:relative;aspect-ratio:1528/698;width:100%;border-radius:4px;overflow:hidden;background:#D9D3C4;user-select:none;touch-action:pan-y}
+.layer{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:15px;color:#4D4D4D;padding:16px}
+.layer.after{background:#CFC4B2;clip-path:inset(0 0 0 var(--p,50%))}
+.layer>span{position:absolute;top:50%;left:25%;transform:translate(-50%,-50%);width:40%}
+.layer.after>span{left:75%}
+.layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bar{position:absolute;top:0;bottom:0;left:var(--p,50%);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);pointer-events:none}
+.knob{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.35);display:grid;place-items:center;font-weight:700;color:var(--ink)}
+.tag{position:absolute;top:36px;padding:3px 10px;border-radius:3px;font-size:14px;font-weight:700;color:#fff;pointer-events:none}
+@media(max-width:560px){.tag{top:22px;font-size:12px;padding:2px 6px}}
+.tag.b{left:10px;background:var(--t1)}.tag.a{right:10px;background:var(--red)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp:has(input:focus-visible) .knob{outline:3px solid var(--red);outline-offset:2px}
+.cap{font-size:13px;color:var(--ink2);margin:8px 0 0}</style>
+<section class="wrap" aria-label="Before and after satellite images">
+  <div class="cmp" id="cmp">
+    <div class="layer"><span>Before image goes here</span><img src="before.jpg" alt="Sentinel-2 true-colour image of the Trishuli valley around Betrawati and Bidur on 12 August 2026, before the flood" onerror="this.remove()"></div>
+    <div class="layer after"><span>After image goes here</span><img src="after.jpg" alt="The same area on 27 August 2026, the day after the flood, with the widened, sediment-filled Trishuli river bed" onerror="this.remove()"></div>
+    <span class="tag b">Before · 12 Aug 2026</span><span class="tag a">After · 27 Aug 2026</span>
+    <input id="rng" type="range" min="0" max="100" value="50" step="0.5" aria-label="Drag to compare before and after">
+    <div class="bar"><div class="knob" aria-hidden="true">&#x27F7;</div></div>
+  </div>
+  <p class="cap">Drag the handle to compare. Trishuli valley from Betrawati to Devghat Bazar, around Bidur. Copernicus Sentinel-2 L2A true colour, 12 and 27 August 2026. Contains modified Copernicus Sentinel data 2026.</p>
+</section>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin-top:28px}
+.stat{border-top:3px solid var(--t2);padding-top:10px}
+.stat.r{border-color:var(--red)}
+.stat b{display:block;font-family:"Albertus Medium","Albertus MT","Albertus",Marcellus,Georgia,serif;font-weight:500;font-size:clamp(24px,3.6vw,30px);line-height:1.15;white-space:nowrap;color:var(--t1)}
+.stat.r b{color:var(--red)}
+.stat span{font-size:15px}
+</style>
+<section class="wrap" aria-label="Key figures">
+  <div class="stats">
+    <div class="stat r"><b>5,366</b><span>human casualties</span></div>
+    <div class="stat"><b>$2.7 billion</b><span>economic loss</span></div>
+    <div class="stat"><b>7,500+</b><span>houses destroyed</span></div>
+    <div class="stat"><b>20,000+</b><span>buildings damaged</span></div>
+  </div>
+</section>
+
+<section class="wrap" id="intro">
+  <h2>Introduction</h2>
+  <p>Nepal sits in a highly susceptible hotspot for transboundary glacial hazards connecting Tibet and Nepal. This high-mountain Himalayan region has been losing glacier mass at an accelerating rate since 2000. When glaciers melt, they withdraw mechanical support from steep valley walls, making these walls more prone to failure: rock and ice avalanches. And that is what happened in the 2026 flood.</p>
+</section>
+
+<style>
+.tl{list-style:none;margin:8px 0 0;padding:0;border-left:2px solid var(--t3)}
+.tl li{position:relative;padding:0 0 18px 24px;max-width:70ch}
+.tl li::before{content:"";position:absolute;left:-8px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--t2);border:2px solid var(--bg)}
+.tl li.r::before{background:var(--red)}
+.tl time{display:block;font-weight:700;color:var(--t1);white-space:nowrap}
+.tl li.r time{color:var(--redd)}
+.note{border-left:3px solid var(--t2);padding:4px 0 4px 14px;margin-top:6px}
+</style>
+<section class="wrap" id="what">
+  <h2>What happened, and how it happened</h2>
+  <ol class="tl">
+    <li><time>From January 2026</time>The hanging glacier below the future failure zone sped up, from about 7 to 55 m per year. It moved more than 100 m before the collapse.</li>
+    <li class="r"><time>26 August, 08:37</time>The slope and bedrock beneath the ice on the north flank of Langtang Lirung (7,227 m) failed suddenly at about 5,200 m, releasing a rock–ice avalanche. Seismic stations recorded the impact as a signal of about magnitude 5.</li>
+    <li class="r"><time>Within 8 minutes</time>The avalanche resulted in a landslide of more than a billion tonnes of ice and rock, which immediately turned into a fast-moving flood down the Lhende Khola. It hit the Gyirong–Rasuwagadhi border crossing, around 22 km downstream and 3,300 m lower.</li>
+    <li class="r"><time>From 09:15</time>The first warning went out about 38 minutes after the collapse, with SMS alerts a minute later. Within about 2 hours, the river at Galchhi had risen by about 8.8 m.</li>
+    <li class="r"><time>About 6 hours later</time>The flood reached Devghat, peaking at about 5,850 m³ per second at 16:00.</li>
+    <li><time>28 August</time>Debris had dammed the valley into a lake of about 2.2 million m³. It began to overflow that afternoon.</li>
+  </ol>
+  <p class="note">The collapse happened against a background of sustained glacier change and regional warming: about +0.3 °C per decade above 4,000 m since 1964, and +0.74 °C above normal in summer 2026.</p>
+</section>
+
+<style>
+.chart{margin-top:28px}
+.chart h3{font-size:18px;line-height:1.3;margin:0 0 4px;color:var(--ink)}
+.chart .d{font-size:15px;color:var(--ink2);margin:0 0 10px}
+.fig{position:relative;height:clamp(280px,48vw,400px)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:4px;padding:6px 9px;font-size:14px;line-height:1.35;box-shadow:0 2px 6px rgba(0,0,0,.12);opacity:0;transition:opacity .12s;max-width:230px;z-index:2}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:0 0 8px}
+.key i{display:inline-block;width:22px;height:0;border-top:2px solid var(--hist);vertical-align:middle;margin-right:6px}
+.key i.r{border-top:3px solid var(--red)}
+.src{font-size:13px;color:var(--ink2);margin-top:6px}
+</style>
+<section class="wrap" id="charts">
+  <h2>How it compares with Nepal's recorded floods</h2>
+
+  <div class="chart">
+    <h3>Historic floods vs the 2026 flood: how far they travelled</h3>
+    <p class="d">Each line runs from where a flood started to where it stopped. Hover over or tap a line for details.</p>
+    <div class="key"><span><i></i>53 recorded glacial floods</span><span><i class="r"></i>2026 flood</span></div>
+    <div class="fig" id="f1"><svg id="s1" role="img" aria-label="Elevation against distance for 53 recorded glacial floods and the 2026 flood"></svg><div class="tip" id="t1"></div></div>
+    <p class="src">Source: HMAGLOFDB v4.0 (ICIMOD, 2025); ICIMOD and USGS for 2026. Straight-line distances.</p>
+  </div>
+
+  <style>
+  .dots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.2fr);gap:20px;align-items:start}
+  .dots h4{font-size:15px;margin:0 0 6px}
+  .grid{display:flex;flex-wrap:wrap;gap:3px}
+  .grid span{width:9px;height:9px;border-radius:50%;background:var(--hist);border:.5px solid #4D4D4D}
+  .grid.r span{background:var(--red);border-color:var(--redd)}
+  .grid span.part{background:linear-gradient(90deg,var(--c) var(--f),transparent var(--f))}
+  .cnt{font-family:"Albertus Medium","Albertus MT","Albertus",Marcellus,Georgia,serif;font-size:26px;line-height:1.1;margin-top:6px;color:var(--ink)}
+  .r .cnt,.cnt.r{color:var(--red)}
+  .grid span{transition:transform .15s}
+  .grid:hover span{transform:scale(1.15)}
+  @media(max-width:560px){.dots{grid-template-columns:1fr}}
+  </style>
+  <div class="chart">
+    <h3>150 times more catastrophic: lives lost</h3>
+    <p class="d">1 dot = 25 deaths. Hover over or tap a group to see the total.</p>
+    <div class="dots">
+      <div><h4>All historic glacial floods</h4><div class="grid" id="g0" tabindex="0" title="36 deaths in all recorded glacial floods in Nepal"></div><div class="cnt">36</div></div>
+      <div><h4 style="color:var(--redd)">2026 flood</h4><div class="grid r" id="g1" tabindex="0" title="5,366 deaths in the 26 August 2026 flood"></div><div class="cnt r">5,366</div></div>
+    </div>
+    <p class="src">Sources: HMAGLOFDB v4.0 (ICIMOD, 2025); NDRRMA via AFP, 3 Dec 2026.</p>
+  </div>
+
+  <style>
+  .bars{display:grid;gap:8px;margin-top:4px}
+  .row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:12px;align-items:center;font-size:15px;cursor:default}
+  .row .tr{height:26px;position:relative}
+  .row .b{height:100%;background:#4A7FA8;border-radius:0 3px 3px 0;width:0;transition:width .7s ease-out,opacity .15s}
+  .row.r .b{background:var(--red)}
+  .row .v{position:absolute;top:50%;transform:translateY(-50%);font-weight:700;padding-left:8px;white-space:nowrap}
+  .row.r{color:var(--redd);font-weight:700;border-top:1px dashed var(--hist);padding-top:8px}
+  .bars:hover .row:not(:hover) .b{opacity:.45}
+  @media(max-width:560px){.row{grid-template-columns:1fr;gap:4px}}
+  </style>
+  <div class="chart">
+    <h3>Nepal recorded lakes. 2026 came from the mountain.</h3>
+    <p class="d">What started each of Nepal's 58 recorded glacial floods, and the 26 August 2026 disaster. Nepal's watch-list has 21 potentially dangerous glacial lakes, and all of them are lakes.</p>
+    <div class="bars" id="bars"></div>
+    <p class="src">Sources: HMAGLOFDB v4.0 (ICIMOD, 2025); ICIMOD/UNDP, 2020; ICIMOD, 2026.</p>
+  </div>
+</section>
+
+<section class="wrap" id="warning">
+  <h2>How did we miss the warning signs?</h2>
+  <p>Multi-decadal observations monitored glacier area shrinkage and warming across the Langtang catchment. Early-warning practice in the Nepal Himalaya is focused on two approaches:</p>
+  <ol style="margin:0 0 14px;padding-left:22px"><li>glacial lake outburst flood (GLOF) monitoring;</li><li>monsoon-driven flood and landslide forecasting.</li></ol>
+  <p>But the 2026 flood began at a glacier that fed no glacial lake, and where no heavy rainfall was recorded. It was <strong style="color:var(--red)">unprecedented</strong>.</p>
+  <p>Earth's average surface temperature has increased by 0.16 °C per decade since the mid-20th century, and the Himalaya is warming at nearly twice the global rate, making mountains ever more vulnerable to similar events. These events highlight the urgent need for transboundary risk mitigation. Early warning must expand from watching lakes and rain gauges to targeted surveillance of the most exposed, high-risk corridors.</p>
+</section>
+
+<style>
+.sources{font-size:14px;color:var(--ink2);padding-left:20px;max-width:none}
+.sources li{margin-bottom:6px}
+.sources a{color:var(--t1);overflow-wrap:anywhere}
+footer{margin-top:48px;padding:20px 0 32px;border-top:1px solid var(--line);font-size:14px;color:var(--ink2)}
+</style>
+<section class="wrap" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li>Geosciences (MDPI), 2026, 16(12), 508: event chronology, volume, timings, river levels, warnings and warming. <a href="https://www.mdpi.com/2076-3263/16/12/508">mdpi.com/2076-3263/16/12/508</a></li>
+    <li>Wang, W. and Yang, S. (2026). The 26 August 2026 cascading disaster at the Nepal–China border. International Journal of Disaster Risk Science. <a href="https://link.springer.com/article/10.1007/s13753-026-00786-y">doi.org/10.1007/s13753-026-00786-y</a></li>
+    <li>Wu, Y.-H. et al. (2026). Changes in glacial lakes and associated risks in the China–Nepal Himalayas. Advances in Climate Change Research, 17(6). <a href="https://www.sciencedirect.com/science/article/pii/S1674927826001620">doi.org/10.1016/j.accre.2026.06.001</a></li>
+    <li>The Guardian, 3 December 2026: thousands missing since Nepal flood disaster declared dead; houses destroyed and buildings damaged. <a href="https://www.theguardian.com/world/2026/dec/03/thousands-missing-since-nepal-flood-disaster-declared-dead">theguardian.com</a></li>
+    <li>Jackson, R. (2026). The road after COP31. UNDP, 23 November 2026: economic loss. <a href="https://www.undp.org/blog/road-after-cop31">undp.org/blog/road-after-cop31</a></li>
+    <li>NDRRMA Nepal, via AFP, 3 December 2026: death toll.</li>
+    <li>ICIMOD (2025). HMAGLOFDB v4.0, Himalayan glacial lake outburst flood database, 13 December 2025.</li>
+    <li>ICIMOD and UNDP (2020). Inventory of glacial lakes and potentially dangerous glacial lakes.</li>
+    <li>ICIMOD (2026). Event assessment of the Langtang Lirung collapse.</li>
+    <li>Copernicus Sentinel-2 imagery, European Space Agency.</li>
+  </ul>
+</section>
+<footer class="wrap">Copyright Aagya Dhungana</footer>
+
+<script>
+{
+  const cmp=document.getElementById('cmp'),rng=document.getElementById('rng');
+  const setP=v=>cmp.style.setProperty('--p',v+'%');
+  rng.addEventListener('input',()=>setP(rng.value));setP(50);
+
+  const D=[["Lhonak (Ghunsa 1)",1921,4.4,5100,4760],["Tiptola (Olangchun Gola 1)",1963,14.2,4909,3388],["Tiptola (Olangchun Gola 2)",1968,14.2,4909,3388],["Nare",1977,5.3,4765,3905],["Nagma Pokhari",1980,59.7,4916,670],["Unknown",1985,8.0,5982,4490],["Dig Tsho",1985,8.7,4387,3534],["Unnamed",1988,12.1,5365,3895],["Chubung",1991,2.1,4660,4265],["Tam Pokhari",1998,132.2,4381,80],["Unknown",2004,6.8,5347,3706],["Unknown",2006,6.8,5347,3706],["Unknown",2007,6.8,5347,3706],["Unknown",2008,6.8,5347,3706],["Unknown",2009,6.8,5347,3706],["Unknown",2011,6.8,5347,3706],["Unnamed",2015,1.6,5306,4724],["Unknown",2015,2.8,4978,4630],["Unknown",2016,2.8,4978,4630],["Langmale",2017,12.5,5026,3130],["Unknown",2017,10.3,5200,4248],["Unnamed",0,0.4,4655,4547],["Unnamed",0,1.2,5136,4748],["Kritika Kunda",1976,3.7,3581,3518],["Unknown",1976,2.3,5377,4813],["Unnamed",0,5.0,4716,3256],["Unnamed",0,0.4,5285,5200],["Unknown",0,1.4,5087,4705],["Unknown",0,1.6,5139,4633],["Unnamed",0,2.6,5806,5380],["Unnamed",0,1.1,4911,4529],["Unnamed",0,0.3,5065,4978],["Unnamed",0,2.6,4883,4304],["Unnamed",0,0.4,5012,4926],["Unnamed",0,0.3,4733,4650],["Unnamed",0,0.7,4943,4778],["Unknown",0,1.5,5541,5088],["Unnamed",0,4.6,5400,4820],["Barun",0,4.3,4847,4674],["Barun",0,3.0,4847,4674],["Unnamed",0,2.0,4613,4109],["Unnamed",0,0.5,4874,4781],["Unknown",0,2.0,5114,4579],["Jaritar",1962,2.5,4360,3900],["Unnamed",0,0.4,4640,4474],["Unnamed",0,0.8,4847,4760],["Unnamed",0,0.9,5645,5446],["Unnamed",2020,1.5,4907,4592],["Pemdang Pokhari",2021,4.1,4774,3648],["Birendra Taal",2024,1.4,3637,3527],["Upper Ngole Cho",2024,8.8,4900,3610],["Lower Ngole Cho",2024,8.8,4800,3610],["Unknown",2025,25.5,5900,3380]];
+  const T=[["Source",0,5600],["Timure",13.8,1740],["Syapru Besi",19.7,1445],["Bidur",54.6,560],["Phosretar",73.4,405]];
+  const s1=document.getElementById('s1'),f1=document.getElementById('f1'),t1=document.getElementById('t1');
+  const fmt=n=>n.toLocaleString('en-US');
+  const draw1=()=>{
+    const W=s1.clientWidth,H=s1.clientHeight,sm=W<520,L=sm?40:56,R=sm?8:16,Tp=10,B=34;
+    const x=v=>L+v/140*(W-L-R),y=v=>Tp+(1-v/6200)*(H-Tp-B);
+    let g='';
+    for(const v of [0,2000,4000,6000])g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#E6DFD0"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="#6B6B6B">${sm?v/1000+'k':fmt(v)}</text>`;
+    for(const v of (sm?[0,50,100]:[0,20,40,60,80,100,120,140]))g+=`<text x="${x(v)}" y="${H-B+18}" text-anchor="middle" font-size="12" fill="#6B6B6B">${v}</text>`;
+    g+=`<text x="${W-R}" y="${H-2}" text-anchor="end" font-size="12" fill="#6B6B6B">Distance from source (km)</text><text x="${L}" y="${Tp-1}" font-size="12" fill="#6B6B6B" dy="-1">Elevation (m)</text>`;
+    g+=`<line x1="${L}" x2="${W-R}" y1="${y(3000)}" y2="${y(3000)}" stroke="#8C8C8C" stroke-dasharray="2 3"/><text x="${W-R}" y="${y(3000)-5}" text-anchor="end" font-size="12" fill="#6B6B6B">3,000 m</text>`;
+    D.forEach((d,i)=>{g+=`<line x1="${x(0)}" y1="${y(d[3])}" x2="${x(d[2])}" y2="${y(d[4])}" stroke="#8C8C8C" stroke-width="1" opacity=".55"/><line class="hit" data-i="${i}" x1="${x(0)}" y1="${y(d[3])}" x2="${x(d[2])}" y2="${y(d[4])}" stroke="transparent" stroke-width="12"/>`;});
+    g+=`<polyline points="${T.map(t=>x(t[1])+','+y(t[2])).join(' ')}" fill="none" stroke="#ED5644" stroke-width="3" stroke-linejoin="round"/>`;
+    T.slice(1).forEach((t,i)=>{g+=`<circle cx="${x(t[1])}" cy="${y(t[2])}" r="4.5" fill="#ED5644" stroke="#FBF8F1"/>`;if(!sm||i==3)g+=`<text x="${x(t[1])+7}" y="${y(t[2])-7}" font-size="12" fill="#2B2B2B" paint-order="stroke" stroke="#FBF8F1" stroke-width="3">${t[0]}</text>`;});
+    g+=`<polyline class="hit" data-i="r" points="${T.map(t=>x(t[1])+','+y(t[2])).join(' ')}" fill="none" stroke="transparent" stroke-width="14"/>`;
+    g+=`<text x="${x(1.5)}" y="${y(5600)+16}" font-size="13" font-weight="700" fill="#A8362A" paint-order="stroke" stroke="#FBF8F1" stroke-width="3">26 Aug 2026</text>`;
+    s1.innerHTML=g;
+  };
+  const ro1=new ResizeObserver(draw1);ro1.observe(s1);
+  const show=(e,el)=>{
+    const i=el.dataset.i;let h;
+    if(i==='r')h='<b style="color:#A8362A">26 Aug 2026 flood</b><br>About 73 km straight-line to Phosretar, from 5,600 m down to 405 m';
+    else{const d=D[i];h=`<b>${d[0]}</b>${d[1]?', '+d[1]:' (year unknown)'}<br>${d[2]} km, from ${fmt(d[3])} m to ${fmt(d[4])} m`;}
+    t1.innerHTML=h;const r=f1.getBoundingClientRect();
+    let px=e.clientX-r.left+12,py=e.clientY-r.top+12;
+    if(px>r.width-240)px=Math.max(0,px-250);
+    t1.style.left=px+'px';t1.style.top=py+'px';t1.style.opacity=1;
+  };
+  s1.addEventListener('pointermove',e=>{const el=e.target.closest('.hit');if(el)show(e,el);else t1.style.opacity=0;});
+  s1.addEventListener('pointerdown',e=>{const el=e.target.closest('.hit');if(el)show(e,el);});
+  s1.addEventListener('pointerleave',()=>t1.style.opacity=0);
+
+  const fill=(id,n,c)=>{const full=Math.floor(n/25),fr=(n%25)/25;let h='<span></span>'.repeat(full);
+    if(fr>0)h+=`<span class="part" style="--c:${c};--f:${Math.round(fr*100)}%"></span>`;document.getElementById(id).innerHTML=h;};
+  fill('g0',36,'#8C8C8C');fill('g1',5366,'#ED5644');
+
+  const B=[["Moraine-dammed lake burst",38,0],["Supraglacial lake burst",18,0],["Ice-dammed lake or water pocket",2,0],["Rock-and-ice collapse from a slope (26 Aug 2026)",1,1]];
+  const bars=document.getElementById('bars');
+  bars.innerHTML=B.map(b=>`<div class="row${b[2]?' r':''}" title="${b[0]}: ${b[1]} event${b[1]>1?'s':''}"><div>${b[0]}</div><div class="tr"><div class="b" data-w="${b[1]/38*82}"></div><span class="v">${b[1]}</span></div></div>`).join('');
+  const grow=()=>bars.querySelectorAll('.row').forEach(r=>{const b=r.querySelector('.b'),v=r.querySelector('.v');b.style.width=b.dataset.w+'%';v.style.left=b.dataset.w+'%';});
+  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){grow();io.disconnect();}});io.observe(bars);
+}
+</script>
+</body>
+</html>
